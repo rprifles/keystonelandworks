@@ -40,7 +40,7 @@ const SERVICE_CONTENT = {
   'land-clearing': {
     h1: 'Land Clearing in the Northern Neck of Virginia',
     metaTitle: 'Land Clearing Services in the Northern Neck, VA | Keystone LandWorks',
-    metaDescription: 'Land clearing for homesites, lots, pastures, and rural property across the Northern Neck of Virginia. 25 years of experience. Free estimates. Call (804) 250-1709.',
+    metaDescription: 'Land clearing for building sites, development, and future use in Virginia’s Northern Neck. Call Keystone LandWorks to schedule an on-site estimate.',
     intro: 'Land clearing turns overgrown or wooded property into usable land. Whether you are prepping a homesite, opening a hunting tract, reclaiming pasture, or cleaning up after a storm, Keystone LandWorks handles the whole job — from initial walk-through to a clean finish.',
     benefits: [
       { h: 'Full-service from start to finish', p: 'Trees, brush, stumps, grading, and cleanup. One contractor, one schedule, one bill.' },
@@ -49,13 +49,13 @@ const SERVICE_CONTENT = {
       { h: 'Insured and accountable', p: 'Licensed, insured, and locally based. You are not chasing an out-of-state crew if something needs follow-up.' },
     ],
     useCases: [
-      'Homesite and building lot clearing',
-      'Pasture and farmland reclamation',
-      'Hunting property — clearing for cabins, food plots, and access',
-      'Commercial site prep',
-      'Storm cleanup and downed timber removal',
-      'Subdivision lot clearing for developers',
-      'Brush removal for property resale',
+      'Clearing land for homes, shops, and other building sites',
+      'Clearing sites for residential or commercial development',
+      'Preparing land for a future project',
+      'Clearing brush along fence lines and field edges',
+      'Reopening farm lanes and access through wooded property',
+      'Clearing wooded areas for trails or food plots',
+      'Cleaning up downed timber and storm debris',
     ],
     process: [
       { h: '1. On-site assessment', p: 'We walk the property with you, look at access, drainage, and tree mix, and outline a plan.' },
@@ -151,6 +151,7 @@ const ESTIMATE_NOTES = {
 };
 const estimateNote = ESTIMATE_NOTES[service.slug];
 const isForestryMulching = service.slug === 'forestry-mulching';
+const isLandClearing = service.slug === 'land-clearing';
 
 // Service-specific photos with SEO alt text
 const SERVICE_PHOTOS = {
@@ -169,7 +170,7 @@ const SERVICE_PHOTOS = {
     hero: { src: '/images/case-excavator-skid-steer-land-clearing-virginia.jpg', alt: 'Case excavator and skid steer on a land clearing project in the Northern Neck of Virginia' },
     gallery: [
       { src: '/images/cleared-homesite-northern-neck-virginia.jpg', alt: 'Cleared homesite ready for new home construction in the Northern Neck of Virginia', caption: 'Homesite cleared and ready' },
-      { src: '/images/finished-land-clearing-virginia.jpg', alt: 'Finished land clearing project on a Virginia property', caption: 'Cleared, leveled, and finished' },
+      { src: '/images/case-excavator-skid-steer-land-clearing-virginia.jpg', alt: 'Excavator and skid steer working among trees on a Virginia clearing job', caption: 'Land clearing in progress' },
       { src: '/images/land-clearing-burn-pile-virginia.jpg', alt: 'Heavy land clearing on a Virginia property', caption: 'Heavy clearing in progress' },
       { src: '/images/case-excavator-northern-neck-land-clearing.jpg', alt: 'Case excavator working a land clearing job in the Northern Neck of Virginia', caption: 'Case excavator working a clearing job' },
       { src: '/images/homesite-clearing-with-silt-fence-virginia.jpg', alt: 'Commercial land clearing with proper erosion control silt fence in Virginia', caption: 'Commercial project with erosion control' },
@@ -264,6 +265,33 @@ const serviceSchema = {
         </figure>
       </div>
     </section>
+  ) : isLandClearing ? (
+    <section class="forestry-opening land-clearing-opening" aria-labelledby="land-clearing-opening-title">
+      <div class="container forestry-opening-grid">
+        <div class="forestry-opening-copy">
+          <p class="eyebrow">Land Clearing · Northern Neck</p>
+          <h1 id="land-clearing-opening-title">Land clearing for building and development.</h1>
+          <p class="forestry-opening-intro">
+            Keystone LandWorks clears properties across Virginia’s Northern Neck, whether you’re ready to build or getting the land ready for future use. We remove trees and stumps, handle debris, and rough-grade the site where needed.
+          </p>
+          <div class="forestry-opening-actions">
+            <a href={`tel:${SITE.phoneRaw}`} class="btn btn-dark">Call {SITE.phone}</a>
+            <a href="/contact/#quote-form" class="btn btn-secondary">Request a Site Visit</a>
+          </div>
+        </div>
+        <figure class="forestry-opening-photo">
+          <img
+            src="/images/finished-land-clearing-virginia.jpg"
+            alt="Finished land clearing with an open area bordered by trees"
+            width="1600"
+            height="1200"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption>Keystone job photo: finished clearing with trees left along the edges.</figcaption>
+        </figure>
+      </div>
+    </section>
   ) : (
     <>
       <section>
@@ -327,6 +355,19 @@ const serviceSchema = {
       </div>
     </div>
   </section>
+
+  {isLandClearing && (
+    <section class="section-alt land-clearing-visit">
+      <div class="container container-narrow">
+        <h2>We walk the property before we quote</h2>
+        <p>Call to set up a site visit. We’ll walk the work area with you, talk through what to clear and what to leave, and look at how to get equipment in. Then we’ll put together an estimate for the work you want done.</p>
+        <p style="margin-top: 1rem;">
+          If you mainly need brush and small trees cut back, see <a href="/services/forestry-mulching/">forestry mulching</a>.
+          For more on getting a building lot ready, see <a href="/services/lot-clearing/">lot and homesite clearing</a>.
+        </p>
+      </div>
+    </section>
+  )}
 
   {estimateNote && (
     <section class="section-alt">
