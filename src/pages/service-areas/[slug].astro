@@ -11,6 +11,32 @@ export function getStaticPaths() {
 }
 
 const { area } = Astro.props;
+const townOpenings = {
+  'warsaw-va': {
+    label: 'Land Clearing & Site Prep · Warsaw, VA',
+    headline: 'Clear the lot. Plan the way in.',
+    intro: 'Getting a rural lot ready to build near Warsaw? Keystone LandWorks clears homesites, grades the work area, and puts in gravel access where the project calls for it.',
+    image: '/images/cleared-homesite-northern-neck-virginia.jpg',
+    alt: 'Cleared homesite bordered by mature trees and a silt fence',
+    caption: 'Keystone job photo: a cleared Northern Neck homesite.',
+    detailTitle: 'Start with the building area and driveway',
+    detail: 'Show us where you plan to build and where you want the driveway to meet the road. We can walk the route with you and talk through which areas need stumps removed, which trees can stay, and where grading will be needed.',
+    intake: 'Call to schedule a site visit. We’ll walk the lot and driveway route with you before putting together an estimate.',
+  },
+  'heathsville-va': {
+    label: 'Forestry Mulching & Selective Clearing · Heathsville, VA',
+    headline: 'Open up your woodlot without clearing it all.',
+    intro: 'If brush and saplings have taken over a wooded lot near Heathsville, Keystone LandWorks can open up trails, reclaim overgrown edges, or clear around mature trees you want to keep.',
+    image: '/images/forestry-mulching-finished-northern-neck-virginia.jpg',
+    alt: 'Finished forestry mulching with mature trees left standing',
+    caption: 'Keystone job photo: selective clearing on a Northern Neck property.',
+    detailTitle: 'Decide what stays before the work starts',
+    detail: 'Walk us through what you want to get back to: a trail, a fence line, or room to use the property again. Mulching cuts back brush and small trees while leaving roots in place. If you need stumps removed for a future building, tell us so we can price that separately.',
+    intake: 'Call to schedule a site visit. We’ll walk the property with you, talk through what to clear and what to keep, and put together an estimate after seeing the site.',
+  },
+};
+const townOpening = townOpenings[area.slug as keyof typeof townOpenings];
+
 
 const title = `Land Clearing, Forestry Mulching & Excavation in ${area.city}, ${area.state}`;
 const metaTitle = `Land Clearing & Forestry Mulching in ${area.city}, ${area.state} | Keystone LandWorks`;
@@ -39,6 +65,36 @@ const localSchema = {
 ---
 
 <BaseLayout title={metaTitle} description={description} schema={localSchema}>
+
+  {townOpening ? (
+    <>
+      <section class="town-review">
+        <div class="container town-review-grid">
+          <div>
+            <p class="eyebrow">{townOpening.label}</p>
+            <h1>{townOpening.headline}</h1>
+            <p class="town-review-intro">{townOpening.intro}</p>
+            <div class="town-review-actions">
+              <a href={`tel:${SITE.phoneRaw}`} class="btn btn-primary btn-large">Call {SITE.phone}</a>
+              <a href="/contact/#quote-form" class="btn btn-secondary btn-large">Request an Estimate</a>
+            </div>
+          </div>
+          <figure>
+            <img src={townOpening.image} alt={townOpening.alt} fetchpriority="high" />
+            <figcaption>{townOpening.caption}</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="section-alt">
+        <div class="container container-narrow">
+          <h2>{townOpening.detailTitle}</h2>
+          <p>{townOpening.detail}</p>
+          <p>{townOpening.intake}</p>
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
   <section>
     <div class="container container-narrow">
       <p class="eyebrow">{area.county} · Northern Neck</p>
@@ -74,6 +130,9 @@ const localSchema = {
       </div>
     </div>
   </section>
+
+    </>
+  )}
 
   <section>
     <div class="container">
@@ -143,6 +202,18 @@ const localSchema = {
 </BaseLayout>
 
 <style>
+  .town-review { padding-block: clamp(2rem, 6vw, 5rem); }
+  .town-review-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4.5rem); }
+  .town-review h1 { max-width: 15ch; }
+  .town-review-intro { font-size: 1.12rem; margin-top: 1.25rem; color: var(--color-ink-soft); }
+  .town-review-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+  .town-review-actions a { min-height: 48px; }
+  .town-review figure { margin: 0; }
+  .town-review figure img { width: 100%; height: auto; display: block; aspect-ratio: 4/3; object-fit: cover; border-radius: .75rem; }
+  .town-review figcaption { margin-top: .6rem; color: var(--color-ink-soft); font-size: .9rem; }
+  @media (max-width: 780px) { .town-review-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 490px) { .town-review-actions a { width: 100%; justify-content: center; } }
+
   .service-card { display: block; text-decoration: none; color: inherit; }
   .card-link { display: inline-block; margin-top: 1rem; color: var(--color-accent-dark); font-weight: 600; }
 </style>
