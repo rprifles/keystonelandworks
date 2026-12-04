@@ -36,6 +36,7 @@ const townOpenings = {
   },
 };
 const townOpening = townOpenings[area.slug as keyof typeof townOpenings];
+const isMiddlePeninsulaUpdate = area.slug === 'tappahannock-va' || area.slug === 'deltaville-va';
 
 
 const title = `Land Clearing, Forestry Mulching & Excavation in ${area.city}, ${area.state}`;
@@ -97,12 +98,12 @@ const localSchema = {
     <>
   <section>
     <div class="container container-narrow">
-      <p class="eyebrow">{area.county} · Northern Neck</p>
+      <p class="eyebrow">{area.county} · {isMiddlePeninsulaUpdate ? 'Middle Peninsula' : 'Northern Neck'}</p>
       <h1>Land Clearing, Forestry Mulching &amp; Excavation in {area.city}, {area.state}</h1>
       <p style="font-size: 1.15rem; margin-top: 1.5rem; color: var(--color-ink-soft);">
         Keystone LandWorks is a locally based land services contractor serving {area.city} and the
         surrounding {area.county} area. We handle forestry mulching, land clearing, excavation,
-        and gravel driveway installation for property owners across the entire Northern Neck of Virginia.
+        and gravel driveway installation for property owners {isMiddlePeninsulaUpdate ? 'in this part of the Middle Peninsula.' : 'across the entire Northern Neck of Virginia.'}
       </p>
       <div style="margin-top: 2rem;">
         <a href={`tel:${SITE.phoneRaw}`} class="btn btn-primary btn-large">Call {SITE.phone}</a>
@@ -123,7 +124,7 @@ const localSchema = {
           of experience to every {area.city} project.
         </p>
         <p>
-          We work throughout {area.county} and the entire Northern Neck, so scheduling and
+          We work throughout {area.county} and the {isMiddlePeninsulaUpdate ? 'surrounding Middle Peninsula' : 'entire Northern Neck'}, so scheduling and
           on-site visits are straightforward. No long-distance contractor charging travel time
           from Richmond or Fredericksburg.
         </p>
