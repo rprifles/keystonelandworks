@@ -150,6 +150,7 @@ const ESTIMATE_NOTES = {
   'lot-clearing': 'Point out the planned building footprint and driveway route, and note any mature trees or buffers you want to keep. Tell us whether your builder has given you a target date so we can discuss how the clearing fits your schedule.',
 };
 const estimateNote = ESTIMATE_NOTES[service.slug];
+const isForestryMulching = service.slug === 'forestry-mulching';
 
 // Service-specific photos with SEO alt text
 const SERVICE_PHOTOS = {
@@ -236,27 +237,59 @@ const serviceSchema = {
   description={content.metaDescription}
   schema={serviceSchema}
 >
-  <section>
-    <div class="container container-narrow">
-      <p class="eyebrow">Service · Northern Neck, VA</p>
-      <h1 set:html={content.h1} />
-      <p style="font-size: 1.2rem; margin-top: 1.5rem; color: var(--color-ink-soft);">
-        {content.intro}
-      </p>
-      <div style="margin-top: 2rem;">
-        <a href={`tel:${SITE.phoneRaw}`} class="btn btn-primary btn-large">Call {SITE.phone}</a>
-        <a href="/contact/" class="btn btn-secondary btn-large" style="margin-left: 0.5rem;">Get a Free Estimate</a>
+  {isForestryMulching ? (
+    <section class="forestry-opening" aria-labelledby="forestry-opening-title">
+      <div class="container forestry-opening-grid">
+        <div class="forestry-opening-copy">
+          <p class="eyebrow">Forestry Mulching · Northern Neck, VA</p>
+          <h1 id="forestry-opening-title">Clear the brush.<br /> Keep the trees <span class="forestry-title-tail">you want.</span></h1>
+          <p class="forestry-opening-intro">
+            Keystone LandWorks uses forestry mulching to clear brush and small trees while leaving selected mature trees standing.
+          </p>
+          <div class="forestry-opening-actions">
+            <a href={`tel:${SITE.phoneRaw}`} class="btn btn-dark">Call {SITE.phone}</a>
+            <a href="/contact/" class="btn btn-secondary">Get a Free Estimate</a>
+          </div>
+        </div>
+        <figure class="forestry-opening-photo">
+          <img
+            src="/images/forestry-mulching-finished-northern-neck-virginia.jpg"
+            alt="Finished forestry mulching on a Northern Neck property with mature trees still standing"
+            width="1600"
+            height="1200"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption>Keystone job photo: finished clearing with mature pines retained.</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
+  ) : (
+    <>
+      <section>
+        <div class="container container-narrow">
+          <p class="eyebrow">Service · Northern Neck, VA</p>
+          <h1 set:html={content.h1} />
+          <p style="font-size: 1.2rem; margin-top: 1.5rem; color: var(--color-ink-soft);">
+            {content.intro}
+          </p>
+          <div style="margin-top: 2rem;">
+            <a href={`tel:${SITE.phoneRaw}`} class="btn btn-primary btn-large">Call {SITE.phone}</a>
+            <a href="/contact/" class="btn btn-secondary btn-large" style="margin-left: 0.5rem;">Get a Free Estimate</a>
+          </div>
+        </div>
+      </section>
 
-  <section style="padding-top: 0;">
-    <div class="container">
-      <figure class="service-hero-image">
-        <img src={photos.hero.src} alt={photos.hero.alt} loading="eager" />
-      </figure>
-    </div>
-  </section>
+      <section style="padding-top: 0;">
+        <div class="container">
+          <figure class="service-hero-image">
+            <img src={photos.hero.src} alt={photos.hero.alt} loading="eager" />
+          </figure>
+        </div>
+      </section>
+
+    </>
+  )}
 
   <section class="section-alt">
     <div class="container">
@@ -345,6 +378,77 @@ const serviceSchema = {
 </BaseLayout>
 
 <style>
+  .forestry-opening {
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+  }
+  .forestry-opening-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .forestry-opening-copy h1 {
+    color: var(--color-primary-dark);
+    font-size: clamp(2rem, 4.4vw, 3.05rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .forestry-title-tail { white-space: nowrap; }
+  .forestry-opening-intro {
+    max-width: 33rem;
+    margin: 1rem 0 0;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: var(--color-ink-soft);
+  }
+  .forestry-opening-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1.4rem;
+  }
+  .forestry-opening-actions .btn {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.15rem;
+  }
+  .forestry-opening-actions .btn-secondary:hover {
+    background: var(--color-primary);
+    color: var(--color-bg);
+  }
+  .forestry-opening-actions .btn:focus-visible {
+    outline: 3px solid var(--color-accent-dark);
+    outline-offset: 3px;
+  }
+  .forestry-opening-photo {
+    margin: 0;
+  }
+  .forestry-opening-photo img {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
+  }
+  .forestry-opening-photo figcaption {
+    margin-top: .55rem;
+    color: var(--color-ink-soft);
+    font-size: .85rem;
+    line-height: 1.45;
+  }
+  @media (max-width: 480px) {
+    .forestry-opening-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+  @media (min-width: 820px) {
+    .forestry-opening-grid {
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+  }
+
   .service-hero-image {
     border-radius: 6px;
     overflow: hidden;
