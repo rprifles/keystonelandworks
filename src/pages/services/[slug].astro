@@ -14,13 +14,13 @@ const SERVICE_CONTENT = {
   'forestry-mulching': {
     h1: 'Forestry Mulching in the Northern Neck of Virginia',
     metaTitle: 'Forestry Mulching in the Northern Neck, VA | Keystone LandWorks',
-    metaDescription: 'Professional forestry mulching across the Northern Neck of Virginia. Clear brush, saplings, and overgrowth in one pass — no burning, no debris. Free estimates. Call (804) 250-1709.',
-    intro: 'Forestry mulching is the cleanest, fastest way to reclaim overgrown property. A single tracked machine grinds brush, saplings, and small trees into a uniform layer of mulch — no burn piles, no debris hauling, no torn-up topsoil. For most Northern Neck property owners, it is the right tool for the job.',
+    metaDescription: 'Forestry mulching in Virginia’s Northern Neck for overgrown lots, trails, and fence lines. Clear brush and saplings while keeping selected trees. Call for a site visit.',
+    intro: 'Forestry mulching clears brush, saplings, and small trees while leaving selected mature trees standing. The machine grinds the cut growth into mulch on-site.',
     benefits: [
-      { h: 'No burn permits, no debris hauling', p: 'Everything stays on-site as mulch. No smoke, no piles, no dump trips. That saves time and money on most jobs.' },
-      { h: 'Soil and root systems stay intact', p: 'Unlike bulldozing, forestry mulching leaves topsoil and mature tree roots in place. Erosion control is built into the process.' },
+      { h: 'Mulch stays on the ground', p: 'The machine grinds the brush and small trees, leaving the mulch on-site rather than piling the cut growth for hauling.' },
+      { h: 'Stumps and roots stay in place', p: 'Mulching cuts back growth without grubbing out roots. If a building site needs stumps removed, we’ll discuss land clearing instead.' },
       { h: 'Selective clearing is possible', p: 'We can take out brush and small trees while leaving mature hardwoods standing. Great for opening view lines, thinning timber stands, or maintaining a wooded look.' },
-      { h: 'Fast turnaround on most jobs', p: 'A typical Northern Neck property takes 1–3 days. Bigger tracts take longer, but you are still looking at a fraction of the time of traditional clearing.' },
+      { h: 'Work planned around your property', p: 'Access, growth density, and ground conditions determine how we’ll approach the job and how long it will take.' },
     ],
     useCases: [
       'Overgrown lots and abandoned property reclamation',
@@ -34,19 +34,19 @@ const SERVICE_CONTENT = {
     process: [
       { h: '1. Walk the property', p: 'We meet you on-site, look at the work, and talk through what you want. We will tell you what mulching can and cannot do for your specific situation.' },
       { h: '2. Provide a clear estimate', p: 'You get a straight quote based on acreage, vegetation density, and access. No vague hourly estimates that drag on.' },
-      { h: '3. Schedule and execute', p: 'We bring the equipment, do the work, and leave the property cleaner than we found it. Most jobs are wrapped up in a few days.' },
+      { h: '3. Schedule the work', p: 'We agree on what to mulch and what to leave, then schedule the work based on access and ground conditions.' },
     ],
   },
   'land-clearing': {
     h1: 'Land Clearing in the Northern Neck of Virginia',
-    metaTitle: 'Land Clearing Services in the Northern Neck, VA | Keystone LandWorks',
-    metaDescription: 'Land clearing for building sites, development, and future use in Virginia’s Northern Neck. Call Keystone LandWorks to schedule an on-site estimate.',
-    intro: 'Land clearing turns overgrown or wooded property into usable land. Whether you are prepping a homesite, opening a hunting tract, reclaiming pasture, or cleaning up after a storm, Keystone LandWorks handles the whole job — from initial walk-through to a clean finish.',
+    metaTitle: 'Land Clearing for Homesites in the Northern Neck, VA | Keystone LandWorks',
+    metaDescription: 'Keystone LandWorks clears building lots and homesites in Virginia’s Northern Neck. Walk the lot with us to plan what to clear, what to keep, and equipment access.',
+    intro: 'Keystone LandWorks clears land for new homes, shops, and other building sites. We walk the property first to plan what needs to be cleared, which trees to keep, and how equipment will reach the work.',
     benefits: [
-      { h: 'Full-service from start to finish', p: 'Trees, brush, stumps, grading, and cleanup. One contractor, one schedule, one bill.' },
-      { h: '25 years of Northern Neck experience', p: 'We know the soils, the wet seasons, and how Virginia property responds to clearing work. That experience shows up in the finish.' },
+      { h: 'Clear the area you need', p: 'We agree on the clearing limits and any trees you want to keep. The scope can include brush, trees, stump removal, and rough grading where needed.' },
+      { h: 'Hands-on local experience', p: 'We look at ground conditions and equipment access before choosing how to clear the site.' },
       { h: 'Right tool for the job', p: 'Sometimes a job calls for forestry mulching. Sometimes it needs a dozer or excavator. We choose the right approach instead of forcing one method.' },
-      { h: 'Insured and accountable', p: 'Licensed, insured, and locally based. You are not chasing an out-of-state crew if something needs follow-up.' },
+      { h: 'Plan equipment access', p: 'We look at how equipment will reach the clearing area and talk through any tight spots before work starts.' },
     ],
     useCases: [
       'Clearing land for homes, shops, and other building sites',
@@ -243,13 +243,13 @@ const serviceSchema = {
       <div class="container forestry-opening-grid">
         <div class="forestry-opening-copy">
           <p class="eyebrow">Forestry Mulching · Northern Neck, VA</p>
-          <h1 id="forestry-opening-title">Clear the brush.<br /> Keep the trees <span class="forestry-title-tail">you want.</span></h1>
+          <h1 id="forestry-opening-title">Forestry Mulching in the Northern Neck</h1>
           <p class="forestry-opening-intro">
-            Keystone LandWorks uses forestry mulching to clear brush and small trees while leaving selected mature trees standing.
+            Clear brush and small trees from overgrown lots, trails, and fence lines. We leave selected mature trees standing and grind the cut growth into mulch on-site.
           </p>
           <div class="forestry-opening-actions">
             <a href={`tel:${SITE.phoneRaw}`} class="btn btn-dark">Call {SITE.phone}</a>
-            <a href="/contact/" class="btn btn-secondary">Get a Free Estimate</a>
+            <a href="/contact/#quote-form" class="btn btn-secondary">Request a Site Visit</a>
           </div>
         </div>
         <figure class="forestry-opening-photo">
@@ -270,9 +270,9 @@ const serviceSchema = {
       <div class="container forestry-opening-grid">
         <div class="forestry-opening-copy">
           <p class="eyebrow">Land Clearing · Northern Neck</p>
-          <h1 id="land-clearing-opening-title">Land clearing for building and development.</h1>
+          <h1 id="land-clearing-opening-title">Land Clearing for Homesites and Building Lots</h1>
           <p class="forestry-opening-intro">
-            Keystone LandWorks clears properties across Virginia’s Northern Neck, whether you’re ready to build or getting the land ready for future use. We remove trees and stumps, handle debris, and rough-grade the site where needed.
+            Building a home or shop in Virginia’s Northern Neck? We walk the lot with you first to see what needs clearing, which trees can stay, and how equipment will get in. Then we quote the work you need.
           </p>
           <div class="forestry-opening-actions">
             <a href={`tel:${SITE.phoneRaw}`} class="btn btn-dark">Call {SITE.phone}</a>
@@ -374,6 +374,9 @@ const serviceSchema = {
       <div class="container container-narrow">
         <h2>What to tell us when you request an estimate</h2>
         <p>{estimateNote}</p>
+        {isForestryMulching && (
+          <p style="margin-top: 1rem;">Planning to build? See <a href="/services/land-clearing/">land clearing for homesites and building lots</a>.</p>
+        )}
       </div>
     </section>
   )}
@@ -414,7 +417,9 @@ const serviceSchema = {
 
   <CTABanner
     title={`Ready to start your ${service.name.toLowerCase()} project?`}
-    subtitle={`Call ${SITE.phone} or request a free on-site estimate. We typically respond same-day during business hours.`}
+    subtitle={isForestryMulching || isLandClearing
+      ? `Call ${SITE.phone} to set up a site visit. We walk the property before we quote.`
+      : `Call ${SITE.phone} or request a free on-site estimate. We typically respond same-day during business hours.`}
   />
 </BaseLayout>
 
@@ -434,7 +439,6 @@ const serviceSchema = {
     line-height: 1.12;
     text-wrap: balance;
   }
-  .forestry-title-tail { white-space: nowrap; }
   .forestry-opening-intro {
     max-width: 33rem;
     margin: 1rem 0 0;
